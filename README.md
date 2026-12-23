@@ -15,6 +15,7 @@ Feito e testado num **Galaxy Tab 2 7" de 2012** (LineageOS 14.1 / Android 7.1, W
   - **FPS** atual comparado com a meta
   - **CPU** e memória do OBS
   - **Codificação** e **renderização**: frames atrasados
+- **Chat da Twitch, da Kick e do YouTube** juntos numa lista só, com emotes. O botão 💬 abre e fecha o chat (deitado, uma coluna fina ao lado das cenas) e mostra quantas mensagens novas chegaram.
 - Indicadores **AO VIVO** e **REC** com o tempo decorrido.
 - Funciona em pé ou deitado, tem botão de tela cheia e reconecta sozinho se o OBS fechar.
 
@@ -35,6 +36,16 @@ Tudo se atualiza sozinho: se você cria uma cena, muta algo pelo próprio OBS ou
 4. Na primeira vez, o painel pede o **IP do PC**, a **porta** e a **senha**. Elas ficam salvas no navegador do tablet e podem ser trocadas a qualquer momento pelo botão ⚙.
 
 O PC e o tablet precisam estar na mesma rede.
+
+## Chat
+
+Toque em ⚙ e preencha os canais que usar (nome ou link). Não precisa de login: o painel só lê o chat, não envia mensagens.
+
+- **Twitch** e **Kick** conectam direto do tablet.
+- **YouTube** não deixa uma página externa ler o chat, então precisa do ajudante no PC: com o [Node.js](https://nodejs.org) 22 ou mais novo, abra o `chat-helper.cmd` e deixe a janela aberta durante a live. Ele repassa as mensagens pela conexão que o OBS já tem, sem abrir outra porta. A live precisa ser pública.
+- O ajudante também mantém o chat da **Kick** funcionando quando ela troca a chave do servidor.
+
+Kick e YouTube são lidos do mesmo jeito que os sites deles fazem, não por uma API oficial. Se eles mudarem algo, o chat pode parar até o código ser atualizado.
 
 ## Requisitos
 
